@@ -1,0 +1,12 @@
+# Only use after running: make train  (must produce tensorflow-backend artifacts).
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt requirements-tensorflow.txt ./
+RUN pip install --no-cache-dir -r requirements-tensorflow.txt
+COPY src/ src/
+COPY artifacts/v4/ artifacts/v4/
+ENV PYTHONPATH=/app/src
+ENV KERAS_BACKEND=tensorflow
+ENV BAFFIN_SELECTED_MODEL_PATH=/app/artifacts/v4/selected_model.joblib
+EXPOSE 8000
+CMD ["uvicorn", "baffin.selected_api:app", "--host", "0.0.0.0", "--port", "8000"]

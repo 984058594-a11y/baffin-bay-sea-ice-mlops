@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+.env
+
+# Raw data and generated datasets
+data/raw/
+data/processed/
+*.nc
+
+# Trained models and experiment artifacts
+artifacts/
+
+# Generated reports
+reports/
+
+# Temporary files
+.DS_Store
+.ipynb_checkpoints/
+/data_initial_ml_dataset.csv

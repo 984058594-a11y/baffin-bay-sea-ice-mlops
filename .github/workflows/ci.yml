@@ -1,0 +1,27 @@
+name: tests-and-code-quality
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install ruff
+
+      - name: Unit and API tests
+        run: PYTHONPATH=src python -m pytest -q
+
+      - name: Code quality check
+        run: ruff check src tests --select F821,F822,F823
+
+      - name: Source compilation check
+        run: python -m compileall -q src

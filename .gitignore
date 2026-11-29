@@ -18,7 +18,8 @@ data/processed/
 artifacts/
 
 # Generated reports
-reports/
+reports/*
+!reports/daily_coverage.csv
 
 # Temporary files
 .DS_Store

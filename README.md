@@ -1,9 +1,9 @@
-Baffin Bay Sea Ice Motion Prediction — MLOps Research Prototype
+**Baffin Bay Sea Ice Motion Prediction — MLOps Research Prototype**
 
-Course: DTI 6302 — Machine Learning Operations
-Project status (6 December 2026): The team has demonstrated TensorFlow/Keras training, selected-model inference, local API serving, data and service monitoring, automated tests, GitHub Actions CI, and a local Windows dashboard run. This is a retrospective research prototype, not an operational sea-ice forecast or public production service.
+**Course: DTI 6302 — Machine Learning Operations**
+**Project status (6 December 2026)**: The team has demonstrated TensorFlow/Keras training, selected-model inference, local API serving, data and service monitoring, automated tests, GitHub Actions CI, and a local Windows dashboard run. This is a retrospective research prototype, not an operational sea-ice forecast or public production service.
 
-1. Problem and scope
+1. **Problem and scope**
 
 Sea-ice motion matters for understanding changing conditions in Baffin Bay. This project evaluates whether a small neural network can predict future observed motion components from current observations, while demonstrating an end-to-end, testable MLOps workflow.
 
@@ -23,74 +23,40 @@ Operational prototype criteria: validate input schema, return consistent predict
 
 Critical availability limitation: The actual publication/issue times of the ECCC source windows have not been independently verified. A historical three-day offset does not establish that observations would have been available to an operator at prediction time. Do not market this as validated real-time forecasting.
 
-2. Architecture
-
-<img width="2455" height="1291" alt="architecture" src="https://github.com/user-attachments/assets/d2369bf3-9461-4779-8df0-9166423babc7" />
-
+2. **Architecture**
+<img width="2455" height="1291" alt="architecture" src="https://github.com/user-attachments/assets/68f0ae9a-c723-47d7-beae-914614819865" />
 
 This diagram describes the logical workflow. It does not imply an always-on production monitoring agent, automatic retraining, or cloud deployment.
 
-3. Dataset, validation and experimental split
+3. **Dataset, validation and experimental split**
 
 The final raw-source-derived experiment dataset has 9,423 valid paired records. These should not be confused with an earlier exploratory 9,396-row dataset derived from Kiruthika's processed notebook.
 
 The final fixed evaluation uses 4,649 of those paired records:
 
-Partition
+Training: 2025-12-30 through 2026-01-09; 2,561 rows.
 
-Dates (observation-window start)
+Validation: 2026-01-15 through 2026-01-16; 1,264 rows.
 
-Rows
-
-Training
-
-2025-12-30 through 2026-01-09
-
-2,561
-
-Validation
-
-2026-01-15 through 2026-01-16
-
-1,264
-
-Holdout test
-
-2026-01-24 through 2026-01-26
-
-824
+Holdout test: 2026-01-24 through 2026-01-26; 824 rows.
 
 The remaining valid rows are not included in these fixed partitions. Temporal partitions are separated to reduce observation-window overlap; random row splitting would be inappropriate for correlated spatial and temporal measurements.
 
 pipeline_v4.validate_data checks required columns, numeric/finite feature and target values, unique date/grid keys, valid date parsing, exactly three days between paired start dates, and nonnegative sample counts. The raw pipeline checks spatial-grid consistency and reports coverage. Known limitation: validation days 15 and 16 January contain identical feature/target fields, substantially reducing independent validation evidence; spatial/temporal generalization remains uncertain.
 
-4. Tracked experiments and selected model
+4. **Tracked experiments and selected model**
 
 The verified TensorFlow-backend run used Keras with seed 42, up to 60 epochs (early stopping), batch size 128, and MSE optimization. The selected basic FNN has four inputs, Dense(32, ReLU), Dense(16, ReLU), and two output units; StandardScaler is fitted on training data and saved for serving.
 
-Candidate
+Persistence (u_now, v_now): 14.911 km/day.
 
-Validation MVE (km/day)
+Ridge basic (4 features): 16.611 km/day.
 
-Persistence (u_now, v_now)
+Ridge + samples (5 features): 15.842 km/day.
 
-14.911
+TensorFlow/Keras basic FNN (4 features): 14.602 km/day.
 
-Ridge basic (4 features)
-
-16.611
-
-Ridge + samples (5 features)
-
-15.842
-
-TensorFlow/Keras basic FNN (4 features)
-
-14.602
-
-TensorFlow/Keras quality FNN (8 features)
-
-18.724
+TensorFlow/Keras quality FNN (8 features): 18.724 km/day.
 
 Selected: keras_basic, chosen by validation MVE before final holdout evaluation. Holdout test MVE: 14.692 km/day. Its validation improvement over Persistence is modest (~2.1%), and the duplicated validation field means no claim of demonstrated operational superiority is justified.
 
@@ -98,7 +64,7 @@ artifacts/tf_final/run_report.json (when retained from the verified run) and the
 
 Note on older materials: Other files in this repository (train.py, api.py, V4_README.md, FINALIZATION_STATUS.md) document earlier Ridge and/or Keras-with-Torch rehearsals. Those metrics and deployment paths are not the authoritative final TensorFlow evaluation described here.
 
-5. Setup and reproducible training
+5. **Setup and reproducible training**
 
 Run the following from the repository root in a Python environment compatible with TensorFlow. These are POSIX/macOS/Colab shell commands.
 
@@ -139,7 +105,7 @@ artifacts/tf_final/
 
 The final model artifacts were retained separately in baffin_tensorflow_results.zip, not committed to GitHub. To demo without retraining, restore these three files to the paths above. Do not unpickle untrusted artifacts.
 
-6. Serving and demonstration
+6. **Serving and demonstration**
 
 The final selected-model service is baffin.selected_api:app, not the older baffin.api:app.
 
@@ -182,7 +148,7 @@ Dockerfiles are present but Docker build/run has not been verified. No public cl
 
 A saved Colab notebook (Baffin_Bay_Final_Demo) was successfully used in fresh runtimes to restore the project ZIP plus separate model ZIP and run inference. It does not automatically contain its prior runtime filesystem or model files.
 
-Windows live dashboard demo
+**Windows live dashboard demo**
 
 The Windows dashboard was demonstrated locally with Python 3.12. The launcher is named Arctic_Ice_Navigator_Windows.py. It installs its Python dependencies when run, restores the project and model from two ZIP files, checks the model, retrieves the latest available ECCC satellite file, runs regional inference, and opens a local Gradio dashboard.
 
@@ -200,7 +166,7 @@ Expected result: the terminal reports successful model restoration, API health 2
 
 Observed Windows run (5 December 2026): the launcher processed RCMS1SIM_20261201_20261203_EASE2_v1.0.nc, reported 1,102 valid observations, 72.55% coverage, 1,102 successful requests and one rejected invalid-input request (HTTP 422), a 99.91% success rate, 99.11 ms average latency, and 136.16 ms P95 latency. These are local measurements from that run, not production benchmarks or an SLA.
 
-7. Monitoring
+7. **Monitoring**
 
 A. Data quality: valid sea-ice coverage
 
@@ -229,7 +195,7 @@ Scope: These are local, in-process TestClient timings from Colab, not network la
 
 Generated reports under reports/ (other than the committed daily_coverage.csv) are normally ignored by .gitignore; store them as submission evidence separately if needed.
 
-8. Testing, CI and repository practices
+8. **Testing, CI and repository practices**
 
 From the repository root:
 
@@ -252,7 +218,7 @@ The API-service monitor was independently run on Colab; it is not yet a dedicate
 
 .gitignore excludes raw NetCDF inputs, generated processed datasets, model artifacts, environments and most generated reports. Do not commit secrets or private credentials.
 
-9. Limitations, ethics and future work
+9. **Limitations, ethics and future work**
 
 ECCC source publication/availability timestamps are unverified: this is not a validated operational three-day forecast.
 
@@ -270,65 +236,33 @@ Inputs are geophysical observations, not personal data; nevertheless verify ECCC
 
 Future work: verify real issue-time availability, expand independent temporal validation, evaluate forecast error and input drift when future labels arrive, test Docker/container deployment, and define production-ready service monitoring and alert routing.
 
-10. Repository navigation and team contributions
+10. **Repository navigation and team contributions**
 
-Location
+src/baffin/raw_pipeline.py — original-source extraction and paired dataset preparation.
 
-Purpose
+src/baffin/pipeline_v4.py — validated TensorFlow training, experiments, and artifact selection.
 
-src/baffin/raw_pipeline.py
+src/baffin/selected_api.py — selected-model FastAPI inference.
 
-Original-source extraction and paired dataset preparation
+src/baffin/monitor.py — historical data-coverage monitoring.
 
-src/baffin/pipeline_v4.py
+scripts/monitor_api_service.py — repeatable local service monitoring.
 
-Validated TensorFlow training, experiments and artifact selection
+tests/ — automated unit and API tests.
 
-src/baffin/selected_api.py
+.github/workflows/ci.yml — GitHub Actions CI.
 
-Selected-model FastAPI inference
+reports/daily_coverage.csv — committed data-monitoring input.
 
-src/baffin/monitor.py
+RESULTS_AND_NEXT_STEPS.md — earlier project results; distinguish these from final results.
 
-Historical data coverage monitoring
+V4_README.md and FINALIZATION_STATUS.md — earlier Torch-backend rehearsal, not the final TensorFlow evaluation.
 
-scripts/monitor_api_service.py
+**Team and contributions:**
 
-Reproducible local service monitoring
+**Kiruthika Sudalai — Student no. 300538561**: exploratory processed-data work for the earlier 9,396-row dataset; ran and documented the Windows dashboard demonstration; prepared the Windows run instructions and contributed to the README/report.
 
-tests/
-
-Automated unit and API tests
-
-.github/workflows/ci.yml
-
-GitHub Actions CI
-
-reports/daily_coverage.csv
-
-Committed data-monitoring input
-
-RESULTS_AND_NEXT_STEPS.md
-
-Earlier project results; distinguish historical experiments
-
-V4_README.md, FINALIZATION_STATUS.md
-
-Earlier Torch-backend rehearsal; historical, not final TensorFlow evidence
-
-Team and contributions:
-
-Team member
-
-Contributions
-
-Kiruthika Sudalai — Student no. 300538561
-
-Exploratory processed-data work that produced the earlier 9,396-row dataset; ran and recorded the Windows end-to-end dashboard demonstration; prepared the Windows run instructions and contributed to the final README/report.
-
-David
-
-Led the remaining repository implementation: raw-source data pipeline and validation, final TensorFlow/Keras experiment pipeline and model selection, selected-model API, monitoring 
+**David**: led the remaining repository implementation, including the raw-source pipeline and validation, final TensorFlow/Keras experiments and model selection, selected-model API, monitoring utilities, tests, GitHub Actions CI, and repository documentation.
 
 **Attribution:** ECCC RCMS1SIM source data; Python, TensorFlow/Keras, scikit-learn, FastAPI, pytest, GitHub Actions, and other open-source project dependencies. AI-assisted coding/documentation was used and should be acknowledged in the final course submission, with human verification of results and limitations.
 

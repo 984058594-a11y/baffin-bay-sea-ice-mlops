@@ -179,7 +179,7 @@ PYTHONPATH=src python -m baffin.monitor \
 
 Observed outcome: 2 of 13 dates fell below 10% valid velocity coverage: 2026-01-05 (0%) and 2026-01-14 (2.96%). Suggested action: flag/inspect upstream data and block affected windows from subsequent pairing if an operational blocking step is implemented. The current monitor produces a report and recommendation; it does not automatically quarantine data.
 
-B. API service performance: in-process smoke monitoring
+B. **API service performance: in-process smoke monitoring**
 
 The independent script scripts/monitor_api_service.py performs a warm-up and then records latency, HTTP status codes, success rate, errors and P95 latency over configurable local TestClient requests:
 

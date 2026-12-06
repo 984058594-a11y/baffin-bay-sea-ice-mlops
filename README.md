@@ -25,18 +25,8 @@ Critical availability limitation: The actual publication/issue times of the ECCC
 
 2. Architecture
 
-flowchart TD
-    A[ECCC RCMS1SIM NetCDF files] --> B[raw_pipeline: crop, validate, pair windows]
-    B --> C[Processed paired CSV + provenance]
-    C --> D[pipeline_v4: schema + temporal split]
-    D --> E[Persistence / Ridge / TensorFlow FNN experiments]
-    E --> F[Run report + model and scaler artifacts]
-    F --> G[selected_api: FastAPI /predict]
-    G --> H[Demo client / local Uvicorn HTTP request]
-    A --> I[Daily coverage audit]
-    I --> J[monitor.py: coverage report]
-    G --> K[monitor_api_service.py: local TestClient latency/success report]
-    L[GitHub Actions CI] --> M[Pytest + focused Ruff checks + compileall]
+<img width="2455" height="1291" alt="architecture" src="https://github.com/user-attachments/assets/d2369bf3-9461-4779-8df0-9166423babc7" />
+
 
 This diagram describes the logical workflow. It does not imply an always-on production monitoring agent, automatic retraining, or cloud deployment.
 
@@ -338,7 +328,7 @@ Exploratory processed-data work that produced the earlier 9,396-row dataset; ran
 
 David
 
-Led the remaining repository implementation: raw-source data pipeline and validation, final TensorFlow/Keras experiment pipeline and model selection, selected-model API, monitoring utilities, tests, GitHub Actions CI, and repository documentation.
+Led the remaining repository implementation: raw-source data pipeline and validation, final TensorFlow/Keras experiment pipeline and model selection, selected-model API, monitoring 
 
 **Attribution:** ECCC RCMS1SIM source data; Python, TensorFlow/Keras, scikit-learn, FastAPI, pytest, GitHub Actions, and other open-source project dependencies. AI-assisted coding/documentation was used and should be acknowledged in the final course submission, with human verification of results and limitations.
 

@@ -260,9 +260,9 @@ V4_README.md and FINALIZATION_STATUS.md — earlier Torch-backend rehearsal, not
 
 **Team and contributions:**
 
-**Kiruthika Sudalai — Student no. 300538561**: exploratory processed-data work for the earlier 9,396-row dataset; ran and documented the Windows dashboard demonstration; prepared the Windows run instructions and contributed to the README/report.
+**Kiruthika Sudalai — 300538561**: exploratory processed-data work for the earlier 9,396-row dataset; ran and documented the Windows dashboard demonstration; prepared the Windows run instructions and contributed to the README/report.
 
-**David**: led the remaining repository implementation, including the raw-source pipeline and validation, final TensorFlow/Keras experiments and model selection, selected-model API, monitoring utilities, tests, GitHub Actions CI, and repository documentation.
+**Xinze Dong — 300549601**: led the remaining repository implementation, including the raw-source pipeline and validation, final TensorFlow/Keras experiments and model selection, selected-model API, monitoring utilities, tests, GitHub Actions CI, and repository documentation.
 
 **Attribution:** ECCC RCMS1SIM source data; Python, TensorFlow/Keras, scikit-learn, FastAPI, pytest, GitHub Actions, and other open-source project dependencies. AI-assisted coding/documentation was used and should be acknowledged in the final course submission, with human verification of results and limitations.
 

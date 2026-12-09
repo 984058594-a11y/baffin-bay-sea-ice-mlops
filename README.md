@@ -264,5 +264,5 @@ V4_README.md and FINALIZATION_STATUS.md — earlier Torch-backend rehearsal, not
 
 **Xinze Dong — 300549601**: led the remaining repository implementation, including the raw-source pipeline and validation, final TensorFlow/Keras experiments and model selection, selected-model API, monitoring utilities, tests, GitHub Actions CI, and repository documentation.
 
-**Attribution:** ECCC RCMS1SIM source data; Python, TensorFlow/Keras, scikit-learn, FastAPI, pytest, GitHub Actions, and other open-source project dependencies. AI-assisted coding/documentation was used and should be acknowledged in the final course submission, with human verification of results and limitations.
+**Attribution:** ECCC RCMS1SIM source data; Python, TensorFlow/Keras, scikit-learn, FastAPI, pytest, GitHub Actions, and other open-source project dependencies. AI-assisted coding/documentation was used.
 

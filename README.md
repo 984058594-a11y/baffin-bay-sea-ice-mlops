@@ -266,4 +266,3 @@ V4_README.md and FINALIZATION_STATUS.md — earlier Torch-backend rehearsal, not
 
 **Attribution:** ECCC RCMS1SIM source data; Python, TensorFlow/Keras, scikit-learn, FastAPI, pytest, GitHub Actions, and other open-source project dependencies. AI-assisted coding/documentation was used and should be acknowledged in the final course submission, with human verification of results and limitations.
 
-**Evidence to submit separately:** final TensorFlow `run_report.json` and training artifacts/version details; data validation/provenance records; screenshot or log of GitHub Actions success; local Uvicorn valid/invalid API demo; data and API service monitoring reports; architecture diagram (above or as a standalone exported figure); 6–10-page project report; and team contribution statement.
